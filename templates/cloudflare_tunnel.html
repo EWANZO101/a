@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnailyCAD Admin - Cloudflare Tunnel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e40af","900":"#1e3a8a","950":"#172554"},
+                        snaily: {"50":"#f0f9ff","100":"#e0f2fe","200":"#bae6fd","300":"#7dd3fc","400":"#38bdf8","500":"#0ea5e9","600":"#0284c7","700":"#0369a1","800":"#075985","900":"#0c4a6e","950":"#082f49"},
+                        cloudflare: {"50":"#fef7ef","100":"#feedd8","200":"#fcd9b0","300":"#fabf7e","400":"#f89a4a","500":"#f67e23","600":"#e76719","7":"#c15318","800":"#9a4218","900":"#7c371a","950":"#431a0c"}
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-gray-700 px-4 lg:px-6 py-2.5">
+        <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+            <a href="/" class="flex items-center">
+                <div class="w-8 h-8 bg-gradient-to-r from-cloudflare-500 to-orange-600 rounded-lg flex items-center justify-center mr-3">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                    </svg>
+                </div>
+                <span class="self-center text-xl font-semibold whitespace-nowrap text-white">SnailyCAD Admin</span>
+            </a>
+            <div class="flex items-center lg:order-2">
+                <div class="hidden mt-2 mr-4 sm:inline-block">
+                    <span class="text-sm text-gray-300">Cloudflare Tunnel</span>
+                </div>
+            </div>
+            <div class="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1">
+                <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+                    <li>
+                        <a href="/" class="block py-2 pr-4 pl-3 text-gray-400 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-snaily-500 lg:p-0">Environment Editor</a>
+                    </li>
+                    <li>
+                        <a href="/discord" class="block py-2 pr-4 pl-3 text-gray-400 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-snaily-500 lg:p-0">Discord Management</a>
+                    </li>
+                    <li>
+                        <a href="/nginx-config" class="block py-2 pr-4 pl-3 text-gray-400 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-snaily-500 lg:p-0">Nginx Config</a>
+                    </li>
+                    <li>
+                        <a href="/cloudflare-tunnel" class="block py-2 pr-4 pl-3 text-white bg-cloudflare-700 rounded lg:bg-transparent lg:text-cloudflare-500 lg:p-0" aria-current="page">Cloudflare Tunnel</a>
+                    </li>
+                    <li>
+                        <a href="/commands" class="block py-2 pr-4 pl-3 text-gray-400 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-snaily-500 lg:p-0">Commands</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="p-6 max-w-6xl mx-auto">
+        <!-- Cloudflare Tunnel Section -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-white mb-6">Cloudflare Tunnel Management</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Install Cloudflare Tunnel -->
+                <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-sm">
+                    <div class="p-6 border-b border-gray-700">
+                        <h3 class="text-lg font-semibold text-white mb-2 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-cloudflare-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Install Cloudflare Tunnel
+                        </h3>
+                        <p class="text-sm text-gray-400">Install the cloudflared daemon for secure tunneling</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="bg-blue-900/30 border border-blue-800 rounded-lg p-4 mb-4">
+                            <h4 class="text-sm font-medium text-blue-300 mb-2 flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                </svg>
+                                Installation Info
+                            </h4>
+                            <p class="text-xs text-blue-200">
+                                This will download and install the latest cloudflared binary.
+                                Requires sudo permissions.
+                            </p>
+                        </div>
+                        
+                        <button onclick="installCloudflare()" 
+                                class="w-full text-white bg-cloudflare-600 hover:bg-cloudflare-700 focus:ring-4 focus:outline-none focus:ring-cloudflare-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Install Cloudflare Tunnel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Setup Tunnel -->
+                <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-sm">
+                    <div class="p-6 border-b border-gray-700">
+                        <h3 class="text-lg font-semibold text-white mb-2 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            </svg>
+                            Setup Tunnel
+                        </h3>
+                        <p class="text-sm text-gray-400">Configure tunnel with your Cloudflare token</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <label for="tunnel-token" class="block mb-2 text-sm font-medium text-gray-300">Tunnel Token</label>
+                            <textarea id="tunnel-token" rows="4" 
+                                      class="bg-gray-600 border border-gray-500 text-white text-sm rounded-lg focus:ring-snaily-500 focus:border-snaily-500 block w-full p-2.5 placeholder-gray-400 font-mono" 
+                                      placeholder="Paste your Cloudflare tunnel token here..."></textarea>
+                            <p class="mt-1 text-xs text-blue-400 flex items-center">
+                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                </svg>
+                                Get token from Cloudflare Zero Trust dashboard
+                            </p>
+                        </div>
+                        
+                        <button onclick="setupTunnel()" 
+                                class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            Setup Tunnel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Get Tunnel Token -->
+        <div class="mb-8">
+            <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-sm">
+                <div class="p-6 border-b border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-2">How to Get Your Tunnel Token</h3>
+                </div>
+                
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-cloudflare-600 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-300">Go to <a href="https://one.dash.cloudflare.com/" target="_blank" class="text-cloudflare-400 hover:underline">Cloudflare Zero Trust dashboard</a></p>
+                                <p class="text-xs text-gray-400 mt-1">Sign in with your Cloudflare account</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-cloudflare-600 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-300">Navigate to <strong>Access</strong> → <strong>Tunnels</strong></p>
+                                <p class="text-xs text-gray-400 mt-1">Create a new tunnel or select an existing one</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-cloudflare-600 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-300">Configure tunnel with:</p>
+                                <ul class="text-xs text-gray-400 mt-1 ml-4 list-disc">
+                                    <li><strong>Service Type:</strong> HTTP</li>
+                                    <li><strong>URL:</strong> localhost:3000 (or your SnailyCAD port)</li>
+                                    <li><strong>Subdomain:</strong> Your desired subdomain</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-cloudflare-600 rounded-full flex items-center justify-center text-white font-bold text-sm">4</div>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-300">Copy the tunnel token from the install command</p>
+                                <p class="text-xs text-gray-400 mt-1">The token starts with "cloudflared service install..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tunnel Benefits -->
+        <div class="mb-8">
+            <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-sm">
+                <div class="p-6 border-b border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-2">Cloudflare Tunnel Benefits</h3>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="text-2xl font-bold text-cloudflare-400 mb-1">🔒</div>
+                            <p class="text-sm text-gray-300">No Port Opening</p>
+                            <p class="text-xs text-gray-400">No need to open ports 80/443</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="text-2xl font-bold text-cloudflare-400 mb-1">🚀</div>
+                            <p class="text-sm text-gray-300">DDoS Protection</p>
+                            <p class="text-xs text-gray-400">Built-in Cloudflare protection</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-700 rounded-lg">
+                            <div class="text-2xl font-bold text-cloudflare-400 mb-1">📱</div>
+                            <p class="text-sm text-gray-300">Easy Management</p>
+                            <p class="text-xs text-gray-400">Configure via web dashboard</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tunnel Service Status -->
+        <div class="mb-8">
+            <div class="bg-gray-800 border border-gray-700 rounded-lg shadow-sm">
+                <div class="p-6 border-b border-gray-700">
+                    <h3 class="text-lg font-semibold text-white mb-2">Service Status</h3>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                        <div class="text-center">
+                            <div id="cloudflared-status" class="w-4 h-4 rounded-full bg-gray-500 mx-auto mb-2"></div>
+                            <p class="text-sm text-gray-400">Cloudflared</p>
+                        </div>
+                        <div class="text-center">
+                            <div id="snailycad-status" class="w-4 h-4 rounded-full bg-gray-500 mx-auto mb-2"></div>
+                            <p class="text-sm text-gray-400">SnailyCAD</p>
+                        </div>
+                        <div class="text-center">
+                            <div id="postgres-status" class="w-4 h-4 rounded-full bg-gray-500 mx-auto mb-2"></div>
+                            <p class="text-sm text-gray-400">PostgreSQL</p>
+                        </div>
+                        <div class="text-center">
+                            <div id="tunnel-connection" class="w-4 h-4 rounded-full bg-gray-500 mx-auto mb-2"></div>
+                            <p class="text-sm text-gray-400">Tunnel Connection</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="checkServiceStatus()" class="w-full text-white bg-gray-700 hover:bg-gray-600 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                        Refresh Status
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="mb-8">
+            <div class="bg-yellow-900/30 border border-yellow-800 rounded-lg p-4">
+                <h4 class="text-sm font-medium text-yellow-300 mb-2 flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    Important Notes
+                </h4>
+                <ul class="text-xs text-yellow-200 space-y-1">
+                    <li>• Using Cloudflare Tunnel eliminates the need for Nginx reverse proxy</li>
+                    <li>• Make sure SnailyCAD is running on the correct port (usually 3000)</li>
+                    <li>• Update your CORS_ORIGIN_URL and NEXT_PUBLIC_CLIENT_URL in .env</li>
+                    <li>• The tunnel will automatically start on system boot once configured</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Command Output -->
+        <div id="output-section" class="hidden mb-8">
+            <h3 class="text-lg font-semibold text-white mb-4">Command Output</h3>
+            <div class="bg-gray-800 border border-gray-700 rounded-lg p-4">
+                <pre id="command-output" class="text-sm text-gray-300 whitespace-pre-wrap"></pre>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50">
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <div class="flex items-center space-x-3">
+                    <svg class="animate-spin h-5 w-5 text-cloudflare-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="text-white">Setting up tunnel...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
+    <script>
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+        }
+
+        function showOutput(output, isError = false) {
+            const outputSection = document.getElementById('output-section');
+            const outputElement = document.getElementById('command-output');
+            
+            outputElement.textContent = output;
+            outputElement.className = `text-sm whitespace-pre-wrap ${isError ? 'text-red-400' : 'text-green-400'}`;
+            outputSection.classList.remove('hidden');
+            
+            // Scroll to output
+            outputSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function installCloudflare() {
+            if (!confirm('Install Cloudflare Tunnel daemon?\n\nThis will download and install cloudflared on your system.')) {
+                return;
+            }
+            
+            showLoading();
+            try {
+                const response = await fetch('/install-cloudflare-tunnel', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showOutput('✅ ' + result.output);
+                    
+                    // Refresh status after installation
+                    setTimeout(checkServiceStatus, 2000);
+                } else {
+                    showOutput('❌ Installation failed: ' + result.error, true);
+                }
+            } catch (error) {
+                showOutput(`Network Error: ${error.message}`, true);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function setupTunnel() {
+            const tunnelToken = document.getElementById('tunnel-token').value.trim();
+            
+            if (!tunnelToken) {
+                alert('Please enter your tunnel token');
+                return;
+            }
+            
+            if (!confirm('Setup Cloudflare tunnel with this token?\n\nThis will install the tunnel as a system service.')) {
+                return;
+            }
+            
+            showLoading();
+            try {
+                const response = await fetch('/setup-tunnel', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        tunnel_token: tunnelToken
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showOutput('✅ ' + result.output + '\n\nTunnel setup successfully! Your SnailyCAD should now be accessible via Cloudflare.');
+                    
+                    // Clear the token field for security
+                    document.getElementById('tunnel-token').value = '';
+                    
+                    // Refresh status after setup
+                    setTimeout(checkServiceStatus, 3000);
+                } else {
+                    showOutput('❌ Tunnel setup failed: ' + result.error, true);
+                }
+            } catch (error) {
+                showOutput(`Network Error: ${error.message}`, true);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function checkServiceStatus() {
+            try {
+                const response = await fetch('/status');
+                const status = await response.json();
+                
+                // Update status indicators
+                document.getElementById('cloudflared-status').className = 
+                    `w-4 h-4 rounded-full mx-auto mb-2 ${status.cloudflare_tunnel ? 'bg-green-500' : 'bg-red-500'}`;
+                document.getElementById('snailycad-status').className = 
+                    `w-4 h-4 rounded-full mx-auto mb-2 ${status.snailycad_service ? 'bg-green-500' : 'bg-red-500'}`;
+                document.getElementById('postgres-status').className = 
+                    `w-4 h-4 rounded-full mx-auto mb-2 ${status.postgres ? 'bg-green-500' : 'bg-red-500'}`;
+                document.getElementById('tunnel-connection').className = 
+                    `w-4 h-4 rounded-full mx-auto mb-2 ${status.cloudflare_tunnel && status.snailycad_service ? 'bg-green-500' : 'bg-yellow-500'}`;
+                    
+            } catch (error) {
+                console.error('Status check failed:', error);
+            }
+        }
+
+        // Check status on page load
+        document.addEventListener('DOMContentLoaded', checkServiceStatus);
+
+        // Clear output when editing token
+        document.getElementById('tunnel-token').addEventListener('focus', function() {
+            document.getElementById('output-section').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
